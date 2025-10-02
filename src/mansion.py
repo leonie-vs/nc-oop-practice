@@ -22,20 +22,11 @@ class Mansion:
     # def add_ghost(self, room, ghost):
     #     list_ghosts = []
     #     ghosts_in_mansion = 0
-    #     for room in self.rooms:
-    #         ghosts_in_mansion += len(room.ghosts)
+    #     for room_in_mansion in self.rooms:
+    #         ghosts_in_mansion += len(room_in_mansion.ghosts)
     #         if ghosts_in_mansion < self.max_ghosts:
     #             return list_ghosts.append(ghost)
     #         return f'{self.name} is already full!'
-        
-        # ghost_count = 0
-        # for room in self.rooms:
-        #     ghost_count += len(room.ghosts)
-        
-        # list_ghosts = []
-        # if ghost_count < self.max_ghosts:
-        #     return list_ghosts.append(ghost.name)
-        # return f'{self.name} is already full!'
     
     def spook_all(self):
         boo_messages = []
