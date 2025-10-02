@@ -1,4 +1,7 @@
 from src.ghost import Ghost
+from src.ghost import SneakyGhost
+from src.ghost import FriendlyGhost
+from src.ghost import BigGhost
 
 # Test 1
 def test_attributes_work_as_intended():
@@ -16,5 +19,15 @@ def test_boo_method_returns_correct_string():
     assert poltergeist.boo() == "Boo! I am Poltergeist and my scariness is 15!"
 
 # Test 3
+def test_sneaky_ghost_prints_unique_message():
+    poltergeist = SneakyGhost("Poltergeist", scariness=15)
+    assert poltergeist.boo() == "Boo! I am Poltergeist and I am sneaky! My scariness is 15!"
 
+def test_friendly_ghost_prints_unique_message():
+    caspar = FriendlyGhost("Caspar", scariness=0)
+    assert caspar.boo() == "Boo! I am friendly Caspar! I will not scare you! My scariness is 0!"
+
+def test_big_ghost_prints_unique_message():
+    poltergeist = BigGhost("Poltergeist", scariness=15)
+    assert poltergeist.boo() == "Boo! I am Poltergeist and I am huge! My scariness is 15!"
 

@@ -1,39 +1,139 @@
 from src.mansion import Mansion
 from src.ghost import Ghost
+from src.visitor import Visitor
+from src.ghost import SneakyGhost
+from src.ghost import FriendlyGhost
+from src.ghost import BigGhost
+from src.room import Room
 
 # Test 1
 def test_attributes_work_as_intended():
     test_mansion = Mansion("Hearst Castle", 3)
     assert test_mansion.name == "Hearst Castle"
     assert test_mansion.max_ghosts == 3
-    assert test_mansion.ghosts == []
+    assert test_mansion.rooms == []
 
 # Test 2
-def test_add_ghosts_adds_ghost_to_ghosts_list():
+def test_add_room_adds_room_to_room_list():
     test_mansion = Mansion("Hearst Castle", 3)
-    caspar = Ghost("Caspar")
-    test_mansion.add_ghost(caspar)
-    assert test_mansion.ghosts == [caspar]
+    kitchen = Room('Kitchen')
+    test_mansion.add_room(kitchen)
+    assert test_mansion.rooms == [kitchen]
 
 # Test 3
-def test_add_method_does_not_exceed_max_ghosts():
-    test_mansion = Mansion("Hearst Castle", 0)
+def test_add_rooms_method_adds_room_if_max_ghosts_not_exceeded():
+    test_mansion = Mansion("Hearst Castle", 1)
+    kitchen = Room('Kitchen')
     caspar = Ghost("Caspar")
-    test_mansion.add_ghost(caspar)
-    assert test_mansion.ghosts == []
+    kitchen.add_ghost(caspar)
+    result = test_mansion.add_room(kitchen)
+    assert result == [kitchen]
+
+def test_add_rooms_method__doesnt_add_room_if_max_ghosts_is_exceeded():
+    test_mansion = Mansion("Hearst Castle", 0)
+    kitchen = Room('Kitchen')
+    caspar = Ghost("Caspar")
+    kitchen.add_ghost(caspar)
+    result = test_mansion.add_room(kitchen)
+    assert result == []
+
+def test_add_rooms_method__doesnt_add_room_if_max_ghosts_is_exceeded_2():
+    test_mansion = Mansion("Hearst Castle", 1)
+    kitchen = Room('Kitchen')
+    caspar = Ghost("Caspar")
+    kitchen.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    bedroom = Room('Bedroom')
+    poltergeist = Ghost("Poltergeist")
+    bedroom.add_ghost(poltergeist)
+    result = test_mansion.add_room(bedroom)
+    assert result == [kitchen]
+
+def test_add_rooms_method__doesnt_add_room_if_max_ghosts_is_exceeded_3():
+    test_mansion = Mansion("Hearst Castle", 2)
+    kitchen = Room('Kitchen')
+    caspar = Ghost("Caspar")
+    kitchen.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    bedroom = Room('Bedroom')
+    poltergeist = Ghost("Poltergeist")
+    poltergeist2 = Ghost("Poltergeist2")
+    bedroom.add_ghost(poltergeist)
+    bedroom.add_ghost(poltergeist2)
+    result = test_mansion.add_room(bedroom)
+    print(result)
+    assert result == [kitchen]
 
 # Test 4
 def test_spook_all_returns_boo_message_for_one_ghost():
     test_mansion = Mansion("Hearst Castle", 2)
+    kitchen = Room('Kitchen')
     caspar = Ghost("Caspar")
-    test_mansion.add_ghost(caspar)
+    kitchen.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
     assert test_mansion.spook_all() == ["Boo! I am Caspar and my scariness is 5!"]
 
- # Test 5   
+#  Test 5   
 def test_spook_all_returns_boo_messages_for_multiple_ghosts():
     test_mansion = Mansion("Hearst Castle", 2)
     caspar = Ghost("Caspar")
+    kitchen = Room('Kitchen')
     poltergeist = Ghost("Poltergeist")
-    test_mansion.add_ghost(caspar)
-    test_mansion.add_ghost(poltergeist)
+    kitchen.add_ghost(caspar)
+    kitchen.add_ghost(poltergeist)
+    test_mansion.add_room(kitchen)
     assert test_mansion.spook_all() == ["Boo! I am Caspar and my scariness is 5!", "Boo! I am Poltergeist and my scariness is 5!"]
+
+def test_scare_visitor_increases_fear_level_for_one_ghost():
+    test_mansion = Mansion("Hearst Castle", 2)
+    caspar = Ghost("Caspar", scariness= 2)
+    leonie = Visitor("Leonie")
+    kitchen = Room('Kitchen')
+    kitchen.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    test_mansion.scare_visitor(leonie)
+    assert leonie.fear_level == 2
+
+def test_scare_visitor_increases_fear_level_for_multiple_ghost():
+    test_mansion = Mansion("Hearst Castle", 2)
+    caspar = Ghost("Caspar", scariness= 2)
+    poltergeist = Ghost("Poltergeist", scariness=10)
+    leonie = Visitor("Leonie")
+    kitchen = Room('Kitchen')
+    kitchen.add_ghost(caspar)
+    kitchen.add_ghost(poltergeist)
+    test_mansion.add_room(kitchen)
+    test_mansion.scare_visitor(leonie)
+    assert leonie.fear_level == 12
+
+def test_scare_visitor_increases_fear_level_for_multiple_ghost_and_multiple_rooms():
+    test_mansion = Mansion("Hearst Castle", 3)
+    caspar = Ghost("Caspar", scariness= 2)
+    poltergeist = Ghost("Poltergeist", scariness=10)
+    leonie = Visitor("Leonie")
+    kitchen = Room('Kitchen')
+    kitchen.add_ghost(caspar)
+    kitchen.add_ghost(poltergeist)
+    test_mansion.add_room(kitchen)
+    bedroom= Room('Bedroom')
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    bedroom.add_ghost(beetlejuice)
+    test_mansion.add_room(bedroom)
+    test_mansion.scare_visitor(leonie)
+    assert leonie.fear_level == 15
+
+def test_scare_visitor_increases_fear_level_for_different_ghost_types():
+    test_mansion = Mansion("Hearst Castle", 3)
+    caspar = FriendlyGhost("Caspar", scariness=0)
+    poltergeist = BigGhost("Poltergeist", scariness=7)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    leonie = Visitor("Leonie")
+    kitchen = Room('Kitchen')
+    kitchen.add_ghost(caspar)
+    kitchen.add_ghost(poltergeist)
+    bedroom= Room('Bedroom')
+    bedroom.add_ghost(beetlejuice)
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    test_mansion.scare_visitor(leonie)
+    assert leonie.fear_level == 10

@@ -2,19 +2,52 @@ class Mansion:
     def __init__(self, name, max_ghosts=3):
         self.name = name 
         self.max_ghosts = max_ghosts
-        self.ghosts = []
+        self.rooms = []
 
-    def add_ghost(self, ghost):
-        if len(self.ghosts) < self.max_ghosts:
-            return self.ghosts.append(ghost)
-        return f'{self.name} is already full!'
+    def add_room(self, room):
+        ghosts_in_mansion = 0
+        for room_in_mansion in self.rooms:
+            ghosts_in_mansion += len(room_in_mansion.ghosts)
+        
+        if ghosts_in_mansion + len(room.ghosts) <= self.max_ghosts:    
+            print(self.rooms.append(room))
+        return self.rooms
+
+    def list_rooms(self):
+        list_rooms = []
+        for room_in_mansion in self.rooms:
+            list_rooms.append(room_in_mansion)
+        return list_rooms
+    
+    # def add_ghost(self, room, ghost):
+    #     list_ghosts = []
+    #     ghosts_in_mansion = 0
+    #     for room in self.rooms:
+    #         ghosts_in_mansion += len(room.ghosts)
+    #         if ghosts_in_mansion < self.max_ghosts:
+    #             return list_ghosts.append(ghost)
+    #         return f'{self.name} is already full!'
+        
+        # ghost_count = 0
+        # for room in self.rooms:
+        #     ghost_count += len(room.ghosts)
+        
+        # list_ghosts = []
+        # if ghost_count < self.max_ghosts:
+        #     return list_ghosts.append(ghost.name)
+        # return f'{self.name} is already full!'
     
     def spook_all(self):
         boo_messages = []
-        for ghost in self.ghosts:
-            ghost_message = ghost.boo()
-            boo_messages.append(ghost_message)
+        for room in self.rooms:
+            for ghost in room.ghosts:
+                ghost_message = ghost.boo()
+                boo_messages.append(ghost_message)
         return boo_messages
-
-            
-
+    
+    def scare_visitor(self, visitor):
+        for room in self.rooms:
+            for ghost in room.ghosts:
+                visitor.fear_level += ghost.scariness
+                print(f'{ghost.name} scared {visitor.name}, for {ghost.scariness} fear points. {visitor.name}\'s new fear level is {visitor.fear_level}.')
+        return visitor.fear_level
