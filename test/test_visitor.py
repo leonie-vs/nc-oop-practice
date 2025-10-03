@@ -29,3 +29,4 @@ def test_is_terrified_method():
     jim.get_scared(6)
     result = jim.is_terrified()
     assert result == True
+

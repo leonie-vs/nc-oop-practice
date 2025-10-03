@@ -36,9 +36,23 @@ class Mansion:
                 boo_messages.append(ghost_message)
         return boo_messages
     
-    def scare_visitor(self, visitor):
-        for room in self.rooms:
-            for ghost in room.ghosts:
-                visitor.fear_level += ghost.scariness
-                print(f'{ghost.name} scared {visitor.name}, for {ghost.scariness} fear points. {visitor.name}\'s new fear level is {visitor.fear_level}.')
+    def scare_visitor(self, visitor, room):    
+        for ghost in room.ghosts:
+
+            visitor.fear_level += ghost.scariness
+            #print(f'{ghost.name} scared {visitor.name}, for {ghost.scariness} fear points. {visitor.name}\'s new fear level is {visitor.fear_level}.')
         return visitor.fear_level
+    
+    def move_visitor(self, visitor, room):
+        visitor.current_room = room
+        return self.scare_visitor(visitor, visitor.current_room)
+    
+    def tour(self, visitor):
+        for room_in_mansion in self.rooms:
+            self.move_visitor(visitor, room_in_mansion)
+        for ghost in room_in_mansion.ghosts:
+            ghost_names = []
+            ghost_names.append(ghost.name)
+            print(f'{visitor.name} has entered {room_in_mansion.name}. {ghost_names} have scared them. {visitor.name}\'s fear level is now {visitor.fear_level}.')
+            
+    

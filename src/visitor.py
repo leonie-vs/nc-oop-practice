@@ -2,6 +2,7 @@ class Visitor:
     def __init__(self, name, fear_level=0):
         self.name = name
         self.fear_level = fear_level
+        self.current_room = None
 
     def get_scared(self, amount):
         self.fear_level += amount
@@ -11,3 +12,4 @@ class Visitor:
         if self.fear_level > 10:
             return True
         return False
+   

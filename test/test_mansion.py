@@ -91,7 +91,7 @@ def test_scare_visitor_increases_fear_level_for_one_ghost():
     kitchen = Room('Kitchen')
     kitchen.add_ghost(caspar)
     test_mansion.add_room(kitchen)
-    test_mansion.scare_visitor(leonie)
+    test_mansion.move_visitor(leonie, kitchen)
     assert leonie.fear_level == 2
 
 def test_scare_visitor_increases_fear_level_for_multiple_ghost():
@@ -103,7 +103,7 @@ def test_scare_visitor_increases_fear_level_for_multiple_ghost():
     kitchen.add_ghost(caspar)
     kitchen.add_ghost(poltergeist)
     test_mansion.add_room(kitchen)
-    test_mansion.scare_visitor(leonie)
+    test_mansion.move_visitor(leonie, kitchen)
     assert leonie.fear_level == 12
 
 def test_scare_visitor_increases_fear_level_for_multiple_ghost_and_multiple_rooms():
@@ -119,7 +119,8 @@ def test_scare_visitor_increases_fear_level_for_multiple_ghost_and_multiple_room
     beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
     bedroom.add_ghost(beetlejuice)
     test_mansion.add_room(bedroom)
-    test_mansion.scare_visitor(leonie)
+    test_mansion.move_visitor(leonie, kitchen)
+    test_mansion.move_visitor(leonie, bedroom)
     assert leonie.fear_level == 15
 
 def test_scare_visitor_increases_fear_level_for_different_ghost_types():
@@ -135,5 +136,41 @@ def test_scare_visitor_increases_fear_level_for_different_ghost_types():
     bedroom.add_ghost(beetlejuice)
     test_mansion.add_room(kitchen)
     test_mansion.add_room(bedroom)
-    test_mansion.scare_visitor(leonie)
+    test_mansion.move_visitor(leonie, kitchen)
+    test_mansion.move_visitor(leonie, bedroom)
     assert leonie.fear_level == 10
+
+def test_move_visitor():
+    leonie = Visitor('Leonie')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    test_mansion.add_room(kitchen)
+    test_mansion.move_visitor(leonie, kitchen)
+    assert leonie.current_room == kitchen
+
+def test_move_visitor_through_multiple_rooms():
+    leonie = Visitor('Leonie')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    test_mansion.move_visitor(leonie, kitchen)
+    assert leonie.current_room == kitchen
+    test_mansion.move_visitor(leonie, bedroom)
+    assert leonie.current_room == bedroom
+
+def test_tour_returns_correct_statement():
+    leonie = Visitor('Leonie')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    poltergeist = BigGhost("Poltergeist", scariness=7)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    kitchen.add_ghost(poltergeist)
+    kitchen.add_ghost(beetlejuice)
+    test_mansion.add_room(kitchen)
+    result = test_mansion.tour(leonie)
+    assert result == "Leonie has entered kitchen. ['Poltergeist', 'Beetlejuice'] have scared them. Leonie's fear level is now 10."
+
+
+    
