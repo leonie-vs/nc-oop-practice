@@ -170,7 +170,23 @@ def test_tour_returns_correct_statement():
     kitchen.add_ghost(beetlejuice)
     test_mansion.add_room(kitchen)
     result = test_mansion.tour(leonie)
-    assert result == "Leonie has entered kitchen. ['Poltergeist', 'Beetlejuice'] have scared them. Leonie's fear level is now 10."
+    assert result == ["Leonie has entered kitchen. ['Poltergeist', 'Beetlejuice'] have scared them. Leonie's fear level is now 10."]
 
+def test_tour_returns_correct_statement_for_multiple_rooms():
+    leonie = Visitor('Leonie')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    poltergeist = BigGhost("Poltergeist", scariness=7)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    caspar = Ghost("Caspar", scariness= 2)
+    kitchen.add_ghost(poltergeist)
+    kitchen.add_ghost(beetlejuice)
+    bedroom.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    result = test_mansion.tour(leonie)
+    assert result == ["Leonie has entered kitchen. ['Poltergeist', 'Beetlejuice'] have scared them. Leonie's fear level is now 10.", 
+                      "Leonie has entered bedroom. ['Caspar'] have scared them. Leonie's fear level is now 12."]
 
     
