@@ -5,6 +5,7 @@ from src.ghost import SneakyGhost
 from src.ghost import FriendlyGhost
 from src.ghost import BigGhost
 from src.room import Room
+from src.visitor import TooScaryError
 
 # Test 1
 def test_attributes_work_as_intended():
@@ -189,4 +190,45 @@ def test_tour_returns_correct_statement_for_multiple_rooms():
     assert result == ["Leonie has entered kitchen. ['Poltergeist', 'Beetlejuice'] have scared them. Leonie's fear level is now 10.", 
                       "Leonie has entered bedroom. ['Caspar'] have scared them. Leonie's fear level is now 12."]
 
-    
+def test_len_method():
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    test_mansion.rooms = [kitchen, bedroom]
+    result = len(test_mansion)
+    assert result == 2
+
+def test_str_method():
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    poltergeist = BigGhost("Poltergeist", scariness=7)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    caspar = Ghost("Caspar", scariness= 2)
+    kitchen.add_ghost(poltergeist)
+    kitchen.add_ghost(beetlejuice)
+    bedroom.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    result = str(test_mansion)
+    print(result)
+    assert result == 'kitchen contains [\'Poltergeist\', \'Beetlejuice\']. bedroom contains [\'Caspar\'].'
+
+def test_error():
+    leonie = Visitor('Leonie')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    poltergeist = BigGhost("Poltergeist", scariness=6)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    caspar = Ghost("Caspar", scariness= 2)
+    kitchen.add_ghost(poltergeist)
+    kitchen.add_ghost(beetlejuice)
+    bedroom.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    try:
+        test_mansion.tour(leonie)
+    except TooScaryError as e:
+        print(TooScaryError.message)
+    assert leonie.too_scary == TooScaryError

@@ -48,11 +48,19 @@ class Mansion:
         return self.scare_visitor(visitor, visitor.current_room)
     
     def tour(self, visitor):
+        room_statements =[]
         for room_in_mansion in self.rooms:
             self.move_visitor(visitor, room_in_mansion)
-        for ghost in room_in_mansion.ghosts:
-            ghost_names = []
-            ghost_names.append(ghost.name)
-            print(f'{visitor.name} has entered {room_in_mansion.name}. {ghost_names} have scared them. {visitor.name}\'s fear level is now {visitor.fear_level}.')
+        
+            ghost_names = [ghost.name for ghost in room_in_mansion.ghosts]
             
+            room_statements.append(f'{visitor.name} has entered {room_in_mansion.name}. {ghost_names} have scared them. {visitor.name}\'s fear level is now {visitor.fear_level}.')
+        print(room_statements)
+        return room_statements
     
+    def __len__(self):
+        return len(self.rooms)
+
+    def __str__(self):
+        statements = [str(room) for room in self.rooms]
+        return ' '.join(statements)

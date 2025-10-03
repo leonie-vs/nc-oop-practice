@@ -31,3 +31,25 @@ def test_big_ghost_prints_unique_message():
     poltergeist = BigGhost("Poltergeist", scariness=15)
     assert poltergeist.boo() == "Boo! I am Poltergeist and I am huge! My scariness is 15!"
 
+def test_str_method():
+    caspar = Ghost("Caspar", scariness=1)
+    result = str(caspar)
+    assert result == 'Caspar: scariness, 1.'
+
+def test_eq_method():
+    caspar = Ghost("Caspar", scariness=1)
+    poltergeist = Ghost("Poltergeist", scariness=1)
+    result = (caspar == poltergeist)
+    assert result == True
+    caspar = Ghost("Caspar", scariness=1)
+    poltergeist = Ghost("Poltergeist", scariness=15)
+    result = (caspar == poltergeist)
+    assert result == False
+
+def test_add_method():
+    caspar = Ghost("Caspar", scariness=1)
+    poltergeist = Ghost("Poltergeist", scariness=5)
+    result = caspar + poltergeist
+    assert result.name == 'Caspar-Poltergeist'
+    assert result.scariness == 6
+   

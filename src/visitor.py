@@ -13,3 +13,14 @@ class Visitor:
             return True
         return False
    
+    def too_scary(self):
+        try:
+            self.is_terrified()
+        except TooScaryError as e:
+            print(('Visitor has fainted due to excessive fear!'))
+        
+            raise TooScaryError('Visitor has fainted due to excessive fear!')
+        
+class TooScaryError(Exception):
+    def __init__(self, message):
+        self.message = message
