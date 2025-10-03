@@ -1,3 +1,5 @@
+from src.visitor import TooScaryError
+
 class Mansion:
     def __init__(self, name, max_ghosts=3):
         self.name = name 
@@ -18,16 +20,7 @@ class Mansion:
         for room_in_mansion in self.rooms:
             list_rooms.append(room_in_mansion)
         return list_rooms
-    
-    # def add_ghost(self, room, ghost):
-    #     list_ghosts = []
-    #     ghosts_in_mansion = 0
-    #     for room_in_mansion in self.rooms:
-    #         ghosts_in_mansion += len(room_in_mansion.ghosts)
-    #         if ghosts_in_mansion < self.max_ghosts:
-    #             return list_ghosts.append(ghost)
-    #         return f'{self.name} is already full!'
-    
+      
     def spook_all(self):
         boo_messages = []
         for room in self.rooms:
@@ -36,11 +29,9 @@ class Mansion:
                 boo_messages.append(ghost_message)
         return boo_messages
     
-    def scare_visitor(self, visitor, room):    
+    def scare_visitor(self, visitor, room):
         for ghost in room.ghosts:
-
-            visitor.fear_level += ghost.scariness
-            #print(f'{ghost.name} scared {visitor.name}, for {ghost.scariness} fear points. {visitor.name}\'s new fear level is {visitor.fear_level}.')
+                visitor.get_scared(ghost.scariness)
         return visitor.fear_level
     
     def move_visitor(self, visitor, room):
@@ -50,14 +41,15 @@ class Mansion:
     def tour(self, visitor):
         room_statements =[]
         for room_in_mansion in self.rooms:
-            self.move_visitor(visitor, room_in_mansion)
-        
-            ghost_names = [ghost.name for ghost in room_in_mansion.ghosts]
-            
-            room_statements.append(f'{visitor.name} has entered {room_in_mansion.name}. {ghost_names} have scared them. {visitor.name}\'s fear level is now {visitor.fear_level}.')
-        print(room_statements)
+            try:
+                self.move_visitor(visitor, room_in_mansion)
+                ghost_names = [ghost.name for ghost in room_in_mansion.ghosts]
+                room_statements.append(f'{visitor.name} has entered {room_in_mansion.name}. {ghost_names} have scared them. {visitor.name}\'s fear level is now {visitor.fear_level}.')
+            except TooScaryError as e:
+                room_statements.append(str(e))
+                break
         return room_statements
-    
+            
     def __len__(self):
         return len(self.rooms)
 

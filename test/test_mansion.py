@@ -6,6 +6,7 @@ from src.ghost import FriendlyGhost
 from src.ghost import BigGhost
 from src.room import Room
 from src.visitor import TooScaryError
+import pytest
 
 # Test 1
 def test_attributes_work_as_intended():
@@ -107,7 +108,7 @@ def test_scare_visitor_increases_fear_level_for_multiple_ghost():
     test_mansion.move_visitor(leonie, kitchen)
     assert leonie.fear_level == 12
 
-def test_scare_visitor_increases_fear_level_for_multiple_ghost_and_multiple_rooms():
+def test_scare_visitor_increases_fear_level_for_multiple_ghosts_and_multiple_rooms():
     test_mansion = Mansion("Hearst Castle", 3)
     caspar = Ghost("Caspar", scariness= 2)
     poltergeist = Ghost("Poltergeist", scariness=10)
@@ -214,8 +215,8 @@ def test_str_method():
     print(result)
     assert result == 'kitchen contains [\'Poltergeist\', \'Beetlejuice\']. bedroom contains [\'Caspar\'].'
 
-def test_error():
-    leonie = Visitor('Leonie')
+def test_excpetion_too_scary():
+    leonie = Visitor('Leonie', 48)
     test_mansion = Mansion("Hearst Castle", 3)
     kitchen = Room('kitchen')
     bedroom = Room('bedroom')
@@ -227,8 +228,23 @@ def test_error():
     bedroom.add_ghost(caspar)
     test_mansion.add_room(kitchen)
     test_mansion.add_room(bedroom)
-    try:
-        test_mansion.tour(leonie)
-    except TooScaryError as e:
-        print(TooScaryError.message)
-    assert leonie.too_scary == TooScaryError
+    result = test_mansion.tour(leonie)
+    assert "Leonie has fainted due to excessive fear!" in result
+    
+def test_exception_handled_without_stopping_code():
+    leonie = Visitor('Leonie', 48)
+    izzy = Visitor('Izzy')
+    test_mansion = Mansion("Hearst Castle", 3)
+    kitchen = Room('kitchen')
+    bedroom = Room('bedroom')
+    poltergeist = BigGhost("Poltergeist", scariness=6)
+    beetlejuice = SneakyGhost("Beetlejuice", scariness=3)
+    caspar = Ghost("Caspar", scariness= 2)
+    kitchen.add_ghost(poltergeist)
+    kitchen.add_ghost(beetlejuice)
+    bedroom.add_ghost(caspar)
+    test_mansion.add_room(kitchen)
+    test_mansion.add_room(bedroom)
+    assert test_mansion.tour(leonie) == ['Leonie has fainted due to excessive fear!']
+    test_mansion.tour(izzy)
+    assert leonie.fear_level == 48
