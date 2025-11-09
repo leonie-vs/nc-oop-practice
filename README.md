@@ -1,9 +1,3 @@
-# OOP Practice: Haunted Mansion
+# OOP Sprint: Haunted Mansion
 
-Don't forget to **create** and **activate** a virtual environment. Then install dependencies:
-
-```
-pip install -r requirements.txt
-```
-
-Please look at the instructions for the sprint.
+The dependencies for this project can be found in **requirements.txt**.
